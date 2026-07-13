@@ -39,25 +39,25 @@ Botium Toys is a fictional toy company developed as part of the Google Cybersecu
 |---|---|
 | Only authorized users have access to customers' credit card information | Not in place |
 | Credit card information is stored, accepted, processed, and transmitted internally, in a secure environment | Not in place |
-| Data encryption procedures are implemented to secure credit card transaction touchpoints and data | Not in place |
-| Secure password management policies are adopted | Not in place |
+| Implement data encryption procedures to better secure credit card transaction touchpoints and data | Not in place |
+| Adopt secure password management policies | Not in place |
 
 ### General Data Protection Regulation (GDPR)
 
 | Best Practice | Status |
 |---|---|
 | E.U. customers' data is kept private/secured | Not in place |
-| A plan is in place to notify E.U. customers within 72 hours if their data is compromised | In place |
-| Data is properly classified and inventoried | Not in place |
-| Privacy policies, procedures, and processes are enforced to properly document and maintain data | In place |
+| There is a plan in place to notify E.U. customers within 72 hours if their data is compromised/there is a breach | In place |
+| Ensure data is properly classified and inventoried | Not in place |
+| Enforce privacy policies, procedures, and processes to properly document and maintain data | In place |
 
-### System and Organization Controls (SOC type 1, SOC type 2)
+### System and Organizations Controls (SOC type 1, SOC type 2)
 
 | Best Practice | Status |
 |---|---|
 | User access policies are established | Not in place |
 | Sensitive data (PII/SPII) is confidential/private | Not in place |
-| Data integrity ensures the data is consistent, complete, accurate, and validated | In place |
+| Data integrity ensures the data is consistent, complete, accurate, and has been validated | In place |
 | Data is available to individuals authorized to access it | Not in place |
 
 ## Recommendations
