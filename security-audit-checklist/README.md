@@ -12,7 +12,7 @@
 
 Botium Toys is a fictional toy company developed as part of the Google Cybersecurity Professional Certificate program. Based on the company’s documented IT assets and existing security practices, I evaluated its security controls, assessed compliance with key data protection standards, and delivered recommended actions to the IT manager to remediate the vulnerabilities identified during the audit.
 
-[View full risk assessment report](./Botium_Toys__Scope__goals__and_risk_assessment_report.pdf)
+[View full risk assessment report](./Botium Toys_ Scope, goals, and risk assessment report)
 
 ## Controls Assessment Checklist
 
