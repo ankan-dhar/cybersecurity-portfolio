@@ -50,11 +50,19 @@ Machines for employees in the Finance and Sales departments needed a security up
 
 The following query filters for employee machines belonging to employees in the Finance or Sales departments.
 
-
+![Retrieve employees in Finance or Sales](./retrieve-employees-in-finance-or-sales.png)
 
 The first part of the screenshot shows the query I ran, and the second part shows a portion of the results. This query selects all columns from the `employees` table, then filters using a `WHERE` clause combined with the `OR` operator to check for either department: `department = 'Finance'` or `department = 'Sales'`. Since the `OR` operator was used, a record is included in the results if it matches either condition, returning every employee who belongs to Finance, Sales, or both criteria combined.
 
+## Retrieve All Employees Not in IT
 
+One more security update was needed for employees who are not in the Information Technology department. Information was needed on these employees first, to identify which machines to update.
+
+The following query filters for employee machines belonging to employees outside the Information Technology department.
+
+
+
+The first part of the screenshot shows the query I ran, and the second part shows a portion of the results. This query selects all columns from the `employees` table, then filters using a `WHERE` clause combined with the `NOT` operator to exclude a specific condition: `department = 'Information Technology'`. Since `NOT` was used, the query returns every record where this condition is false, meaning every employee whose department is anything other than Information Technology.
 
 
 
