@@ -12,11 +12,26 @@ The following query filters for failed login attempts that occurred after busine
 
 ![Retrieve after hours failed login attempts](./retrieve-after-hours-failed-login-attempts.png)
 
-The first part of the screenshot shows the query I ran, and the second part shows a portion of the results. This query selects all columns from the `log_in_attempts` table, then filters using a `WHERE` clause combined with `AND` to apply two conditions at once: `login_time > '18:00'` restricts results to attempts after 6 PM, and `success = FALSE` restricts results to failed attempts only. Since `AND` requires both conditions to be true, a login attempt after hours that succeeded, or a failed attempt during business hours, would not appear in these results.
+The first part of the screenshot shows the query I ran, and the second part shows a portion of the results. This query selects all columns from the `log_in_attempts` table, then filters using a `WHERE` clause combined with `AND` operator to apply two conditions at once: `login_time > '18:00'` restricts results to attempts after 6 PM, and `success = FALSE` restricts results to failed attempts only. Since `AND` requires both conditions to be true, a login attempt after hours that succeeded, or a failed attempt during business hours, would not appear in these results.
 
 ## Retrieve Login Attempts on Specific Dates
 
 A suspicious event occurred on 2022-05-09. Any login activity that happened on that date or the day before needed to be investigated.
 
 The following query filters for login attempts that occurred on these specific dates.
+
+![Retrieve login attempts on specific dates](./retrieve-login-attempts-on-specific-dates.png)
+
+The first part of the screenshot shows the query I ran, and the second part shows a portion of the results. This query selects all columns from the `log_in_attempts` table, then filters using a `WHERE` clause combined with `OR` operator to check for either of two dates: `login_date = '2022-05-09'` and `login_date = '2022-05-08'`. Since `OR` was used, a record is included in the results if it matches either date condition, returning all login attempts from both 2022-05-09 and 2022-05-08.
+
+## Retrieve Login Attempts Outside of Mexico
+
+After investigating the organization's login data, a concern was raised about login attempts occurring outside of Mexico. These attempts needed to be pulled for investigation.
+
+The following query filters for login attempts that occurred outside of Mexico.
+
+
+
+The first part of the screenshot shows the query I ran, and the second part shows a portion of the results. This query selects all columns from the `log_in_attempts` table, then filters using a `WHERE` clause combined with the `NOT` operator to exclude Mexico from the results. I used `LIKE` with the pattern `MEX%` rather than an exact match, since the dataset records Mexico inconsistently as both `MEX` and `MEXICO`. The `%` wildcard in `LIKE` matches any number of additional characters, so `MEX%` catches both variations. Combined with `NOT`, the query returns every record where the country does not match this pattern, meaning all login attempts from outside Mexico.
+
 
