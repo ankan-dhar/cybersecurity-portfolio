@@ -2,8 +2,6 @@
 
 ## Project Description
 
-## Project Description
-
 As a security professional at an organization, my job is to investigate security issues to help keep the system secure. I recently discovered potential security issues involving login attempts and employee machines. To investigate, I examined the organization's data in the `employees` and `log_in_attempts` tables, using SQL filters to retrieve records from these datasets and investigate the potential security issues. The steps below outline how I approached and completed this task.
 
 ## Retrieve After Hours Failed Login Attempts
@@ -11,4 +9,14 @@ As a security professional at an organization, my job is to investigate security
 A potential security incident was flagged involving login activity after normal business hours (after 18:00). Any failed login attempts occurring after this time needed to be pulled for investigation.
 
 The following query filters for failed login attempts that occurred after business hours.
+
+![Retrieve after hours failed login attempts](./retrieve-after-hours-failed-login-attempts.png)
+
+The first part of the screenshot shows the query I ran, and the second part shows a portion of the results. This query selects all columns from the `log_in_attempts` table, then filters using a `WHERE` clause combined with `AND` to apply two conditions at once: `login_time > '18:00'` restricts results to attempts after 6 PM, and `success = FALSE` restricts results to failed attempts only. Since `AND` requires both conditions to be true, a login attempt after hours that succeeded, or a failed attempt during business hours, would not appear in these results.
+
+## Retrieve Login Attempts on Specific Dates
+
+A suspicious event occurred on 2022-05-09. Any login activity that happened on that date or the day before needed to be investigated.
+
+The following query filters for login attempts that occurred on these specific dates.
 
