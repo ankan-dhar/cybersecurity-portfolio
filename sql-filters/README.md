@@ -12,7 +12,7 @@ The following query filters for failed login attempts that occurred after busine
 
 ![Retrieve after hours failed login attempts](./retrieve-after-hours-failed-login-attempts.png)
 
-The first part of the screenshot shows the query I ran, and the second part shows a portion of the results. This query selects all columns from the `log_in_attempts` table, then filters using a `WHERE` clause combined with `AND` operator to apply two conditions at once: `login_time > '18:00'` restricts results to attempts after 6 PM, and `success = FALSE` restricts results to failed attempts only. Since `AND` requires both conditions to be true, a login attempt after hours that succeeded, or a failed attempt during business hours, would not appear in these results.
+The first part of the screenshot shows the query I ran, and the second part shows a portion of the results. This query selects all columns from the `log_in_attempts` table, then filters using a `WHERE` clause combined with the `AND` operator to apply two conditions at once: `login_time > '18:00'` restricts results to attempts after 6 PM, and `success = FALSE` restricts results to failed attempts only. Since `AND` requires both conditions to be true, a login attempt after hours that succeeded, or a failed attempt during business hours, would not appear in these results.
 
 ## Retrieve Login Attempts on Specific Dates
 
@@ -22,7 +22,7 @@ The following query filters for login attempts that occurred on these specific d
 
 ![Retrieve login attempts on specific dates](./retrieve-login-attempts-on-specific-dates.png)
 
-The first part of the screenshot shows the query I ran, and the second part shows a portion of the results. This query selects all columns from the `log_in_attempts` table, then filters using a `WHERE` clause combined with `OR` operator to check for either of two dates: `login_date = '2022-05-09'` and `login_date = '2022-05-08'`. Since `OR` was used, a record is included in the results if it matches either date condition, returning all login attempts from both 2022-05-09 and 2022-05-08.
+The first part of the screenshot shows the query I ran, and the second part shows a portion of the results. This query selects all columns from the `log_in_attempts` table, then filters using a `WHERE` clause combined with the `OR` operator to check for either of two dates: `login_date = '2022-05-09'` and `login_date = '2022-05-08'`. Since `OR` was used, a record is included in the results if it matches either date condition, returning all login attempts from both 2022-05-09 and 2022-05-08.
 
 ## Retrieve Login Attempts Outside of Mexico
 
@@ -42,7 +42,7 @@ The following query filters for employee machines belonging to Marketing employe
 
 ![Retrieve employees in Marketing](./retrieve-employees-in-marketing.png)
 
-The first part of the screenshot shows the query I ran, and the second part shows a portion of the results. This query selects all columns from the `employees` table, then filters using a `WHERE` clause combined with the `AND` operator to apply two conditions at once: `department = 'Marketing'` restricts results to the Marketing department, and `office LIKE 'East%'` restricts results to offices in the East building. I used `LIKE` with the `East%` pattern rather than an exact match, since the `office` column stores specific office numbers alongside the building name (e.g., `East-170`), and the `%` wildcard matches any number of characters following `East`. Since the `AND` operator was used, a record only appears in the results if both conditions are true — an employee in Marketing but a different building, or an employee in the East building but a different department, would not be included.
+The first part of the screenshot shows the query I ran, and the second part shows a portion of the results. This query selects all columns from the `employees` table, then filters using a `WHERE` clause combined with the `AND` operator to apply two conditions at once: `department = 'Marketing'` restricts results to the Marketing department, and `office LIKE 'East%'` restricts results to offices in the East building. I used `LIKE` with the `East%` pattern rather than an exact match, since the `office` column stores specific office numbers alongside the building name (e.g., `East-170`), and the `%` wildcard matches any number of characters following `East`. Since the `AND` was used, a record only appears in the results if both conditions are true — an employee in Marketing but a different building, or an employee in the East building but a different department, would not be included.
 
 ## Retrieve Employees in Finance or Sales
 
@@ -52,7 +52,7 @@ The following query filters for employee machines belonging to employees in the 
 
 ![Retrieve employees in Finance or Sales](./retrieve-employees-in-finance-or-sales.png)
 
-The first part of the screenshot shows the query I ran, and the second part shows a portion of the results. This query selects all columns from the `employees` table, then filters using a `WHERE` clause combined with the `OR` operator to check for either department: `department = 'Finance'` or `department = 'Sales'`. Since the `OR` operator was used, a record is included in the results if it matches either condition, returning every employee who belongs to Finance, Sales, or both criteria combined.
+The first part of the screenshot shows the query I ran, and the second part shows a portion of the results. This query selects all columns from the `employees` table, then filters using a `WHERE` clause combined with the `OR` operator to check for either department: `department = 'Finance'` or `department = 'Sales'`. Since the `OR` was used, a record is included in the results if it matches either condition, returning every employee who belongs to Finance, Sales, or both criteria combined.
 
 ## Retrieve All Employees Not in IT
 
@@ -60,15 +60,10 @@ One more security update was needed for employees who are not in the Information
 
 The following query filters for employee machines belonging to employees outside the Information Technology department.
 
-
+![Retrieve all employees not in IT](./retrieve-all-employees-not-in-it.png)
 
 The first part of the screenshot shows the query I ran, and the second part shows a portion of the results. This query selects all columns from the `employees` table, then filters using a `WHERE` clause combined with the `NOT` operator to exclude a specific condition: `department = 'Information Technology'`. Since `NOT` was used, the query returns every record where this condition is false, meaning every employee whose department is anything other than Information Technology.
 
+## Summary
 
-
-
-
-
-
-
-
+As part of investigating potential security issues at my organization, I applied SQL filters across the `log_in_attempts` and `employees` tables to isolate the specific records needed for each task. Using the `AND`, `OR`, and `NOT` operators, I narrowed results ranging from failed after-hours logins to employees by department, combining conditions where multiple criteria needed to be true and separating them where only one needed to match. I also used `LIKE` with the `%` wildcard to handle inconsistent or partial data patterns, such as country name variations and office number formatting. Together, these queries provided the targeted information needed to investigate the login activity and coordinate the required employee machine updates.
