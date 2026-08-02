@@ -40,9 +40,21 @@ The team needed to update computers for certain employees in the Marketing depar
 
 The following query filters for employee machines belonging to Marketing employees in the East building.
 
-
+![Retrieve employees in Marketing](./retrieve-employees-in-marketing.png)
 
 The first part of the screenshot shows the query I ran, and the second part shows a portion of the results. This query selects all columns from the `employees` table, then filters using a `WHERE` clause combined with the `AND` operator to apply two conditions at once: `department = 'Marketing'` restricts results to the Marketing department, and `office LIKE 'East%'` restricts results to offices in the East building. I used `LIKE` with the `East%` pattern rather than an exact match, since the `office` column stores specific office numbers alongside the building name (e.g., `East-170`), and the `%` wildcard matches any number of characters following `East`. Since the `AND` operator was used, a record only appears in the results if both conditions are true — an employee in Marketing but a different building, or an employee in the East building but a different department, would not be included.
+
+## Retrieve Employees in Finance or Sales
+
+Machines for employees in the Finance and Sales departments needed a security update. Since a different update was required for these two departments, information was needed on employees from only Finance and Sales.
+
+The following query filters for employee machines belonging to employees in the Finance or Sales departments.
+
+
+
+The first part of the screenshot shows the query I ran, and the second part shows a portion of the results. This query selects all columns from the `employees` table, then filters using a `WHERE` clause combined with the `OR` operator to check for either department: `department = 'Finance'` or `department = 'Sales'`. Since the `OR` operator was used, a record is included in the results if it matches either condition, returning every employee who belongs to Finance, Sales, or both criteria combined.
+
+
 
 
 
