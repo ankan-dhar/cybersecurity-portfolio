@@ -30,8 +30,25 @@ After investigating the organization's login data, a concern was raised about lo
 
 The following query filters for login attempts that occurred outside of Mexico.
 
-
+![Retrieve login attempts outside of Mexico](./retrieve-login-attempts-outside-of-mexico.png)
 
 The first part of the screenshot shows the query I ran, and the second part shows a portion of the results. This query selects all columns from the `log_in_attempts` table, then filters using a `WHERE` clause combined with the `NOT` operator to exclude Mexico from the results. I used `LIKE` with the pattern `MEX%` rather than an exact match, since the dataset records Mexico inconsistently as both `MEX` and `MEXICO`. The `%` wildcard in `LIKE` matches any number of additional characters, so `MEX%` catches both variations. Combined with `NOT`, the query returns every record where the country does not match this pattern, meaning all login attempts from outside Mexico.
+
+## Retrieve Employees in Marketing
+
+The team needed to update computers for certain employees in the Marketing department, requiring information on which employee machines to target.
+
+The following query filters for employee machines belonging to Marketing employees in the East building.
+
+
+
+The first part of the screenshot shows the query I ran, and the second part shows a portion of the results. This query selects all columns from the `employees` table, then filters using a `WHERE` clause combined with the `AND` operator to apply two conditions at once: `department = 'Marketing'` restricts results to the Marketing department, and `office LIKE 'East%'` restricts results to offices in the East building. I used `LIKE` with the `East%` pattern rather than an exact match, since the `office` column stores specific office numbers alongside the building name (e.g., `East-170`), and the `%` wildcard matches any number of characters following `East`. Since the `AND` operator was used, a record only appears in the results if both conditions are true — an employee in Marketing but a different building, or an employee in the East building but a different department, would not be included.
+
+
+
+
+
+
+
 
 
